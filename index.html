@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ConectaEmpleo | Oportunidades y Desarrollo Profesional</title>
+    <!-- Tipografía Lexend -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+
+    <!-- BARRA DE NAVEGACIÓN GLOBAL (10% altura / Color #243B53) -->
+    <header class="navbar" role="banner">
+        <div class="navbar-left">
+            <a href="#empleos" class="brand-logo" data-view="empleos" aria-label="ConectaEmpleo Inicio">
+                ConectaEmpleo
+            </a>
+            <span class="nav-separator" aria-hidden="true">|</span>
+            <nav class="nav-links" aria-label="Navegación principal">
+                <button type="button" class="nav-item" data-view="empleos">Inicio</button>
+                <span class="nav-separator" aria-hidden="true">|</span>
+                <button type="button" class="nav-item active" data-view="empleos" aria-current="page">Empleos</button>
+                <span class="nav-separator" aria-hidden="true">|</span>
+                <button type="button" class="nav-item" data-view="capacitaciones">Capacitaciones</button>
+                <span class="nav-separator" aria-hidden="true">|</span>
+                <button type="button" class="nav-item" data-view="transicion">Transición Laboral</button>
+            </nav>
+        </div>
+
+        <div class="navbar-right">
+            <div class="user-menu-wrapper">
+                <button type="button" id="userProfileBtn" class="user-btn" aria-expanded="false"
+                    aria-controls="userDropdown" title="Perfil de usuario">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                        stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                    <span class="user-label">Mi Perfil</span>
+                </button>
+                <div id="userDropdown" class="user-dropdown hidden" role="region" aria-label="Resumen de perfil">
+                    <p class="user-name">Camila Mendoza</p>
+                    <p class="user-meta">Bach. Administración • Lima, Perú</p>
+                    <hr>
+                    <p class="user-skills"><strong>Habilidades:</strong> Excel, Comunicación, Gestión</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- CONTENEDOR PRINCIPAL -->
+    <main class="main-container">
+
+        <!-- ===================================================================
+         VISTA 1: SEGMENTO 1 - MI PRIMER EMPLEO
+         =================================================================== -->
+        <section id="view-empleos" class="view-section active" aria-labelledby="hero-title-1">
+            <!-- Hero -->
+            <div class="hero-header">
+                <h1 id="hero-title-1" class="hero-title">Mi primer Empleo</h1>
+                <p class="hero-subtitle">Encuentra prácticas y empleos iniciales de acuerdo a tu formación...</p>
+            </div>
+
+            <!-- Apartado de Búsqueda y Filtrado (Fondo Blanco #FFFFFF) -->
+            <div class="search-filter-card" role="search" aria-label="Buscador de empleos">
+                <!-- Fila Superior: Input 80% + Botón Buscar 20% -->
+                <div class="search-row-80-20">
+                    <div class="input-with-icon w-80">
+                        <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none"
+                            stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                        <input type="text" id="jobSearchInput" class="search-input"
+                            placeholder="Buscar empleos o prácticas (ej: Marketing, Analista, etc.)"
+                            aria-label="Buscar empleos o prácticas">
+                    </div>
+                    <button type="button" id="jobSearchBtn" class="btn-primary w-20">Buscar</button>
+                </div>
+
+                <!-- Fila Inferior: Filtros horizontales con bordes redondeados y fondo claro -->
+                <div class="filters-bar-row">
+                    <span class="filter-label">Filtros:</span>
+                    <div class="filter-selects-group">
+                        <div class="select-icon-wrapper">
+                            <span class="select-mini-icon" aria-hidden="true">💼</span>
+                            <select id="filterJobType" class="filter-select" aria-label="Tipo de puesto">
+                                <option value="">Tipo de puesto</option>
+                                <option value="Prácticas Preprofesionales">Prácticas Preprofesionales</option>
+                                <option value="Prácticas Profesionales">Prácticas Profesionales</option>
+                                <option value="Trainee">Trainee</option>
+                                <option value="Tiempo Completo">Tiempo Completo</option>
+                            </select>
+                        </div>
+
+                        <div class="select-icon-wrapper">
+                            <span class="select-mini-icon" aria-hidden="true">📍</span>
+                            <select id="filterJobModality" class="filter-select" aria-label="Modalidad">
+                                <option value="">Modalidad</option>
+                                <option value="Remoto">Remoto</option>
+                                <option value="Híbrido">Híbrido</option>
+                                <option value="Presencial">Presencial</option>
+                            </select>
+                        </div>
+
+                        <div class="select-icon-wrapper">
+                            <span class="select-mini-icon" aria-hidden="true">📊</span>
+                            <select id="filterJobLevel" class="filter-select" aria-label="Nivel">
+                                <option value="">Nivel</option>
+                                <option value="Inicial">Inicial</option>
+                                <option value="Sin experiencia">Sin experiencia</option>
+                                <option value="Junior">Junior</option>
+                            </select>
+                        </div>
+
+                        <div class="select-icon-wrapper">
+                            <span class="select-mini-icon" aria-hidden="true">📅</span>
+                            <select id="filterJobDeadline" class="filter-select" aria-label="Fecha límite">
+                                <option value="">Fecha límite</option>
+                                <option value="Esta semana">Esta semana</option>
+                                <option value="Este mes">Este mes</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="button" id="clearJobFiltersBtn" class="btn-ghost-reset">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" aria-hidden="true">
+                            <polyline points="1 4 1 10 7 10"></polyline>
+                            <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+                        </svg>
+                        Limpiar filtros
+                    </button>
+                </div>
+            </div>
+
+            <!-- Banner Recomendaciones de IA para ti (Ancho 80%, verde claro suave) -->
+            <div class="ai-banner-80" role="region" aria-labelledby="ai-banner-title-1">
+                <div class="ai-banner-info">
+                    <div class="ai-title-row">
+                        <h2 id="ai-banner-title-1" class="ai-banner-title">Recomendaciones de IA para ti</h2>
+                        <span class="sim-badge" title="Motor de recomendación simulado">Simulación IA</span>
+                    </div>
+                    <p id="aiUserSummary" class="ai-banner-subtitle">
+                        Sugerencias basadas en tu carrera (<strong>Administración</strong>) y tus habilidades
+                        (<strong>Excel, Comunicación</strong>).
+                    </p>
+                </div>
+
+                <div class="ai-banner-actions">
+                    <button type="button" id="howGeneratedBtn" class="btn-info-link" aria-expanded="false">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2" aria-hidden="true">
+                            <circle cx="12" cy="12" r="10"></circle>
+                            <line x1="12" y1="16" x2="12" y2="12"></line>
+                            <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                        </svg>
+                        ¿Cómo se generan?
+                    </button>
+                    <button type="button" id="editPreferencesBtn" class="btn-white-select">Editar preferencias</button>
+                </div>
+            </div>
+
+            <!-- Barra de resultados y ordenamiento (Ancho 75% alineado con las tarjetas) -->
+            <div class="results-toolbar w-75">
+                <p id="jobCountText" class="results-count" aria-live="polite">12 oportunidades encontradas</p>
+                <div class="sort-wrapper">
+                    <label for="sortJobsSelect" class="sort-label">Ordenar por:</label>
+                    <select id="sortJobsSelect" class="btn-white-select">
+                        <option value="relevantes">Más relevantes</option>
+                        <option value="afinidad">Mayor % de afinidad</option>
+                        <option value="recientes">Fecha límite próxima</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Grid 2x2 de Oportunidades Laborales (75% del ancho) -->
+            <div class="jobs-area-75">
+                <div id="jobsGrid" class="jobs-grid-2x2" aria-live="polite">
+                    <!-- Renderizado dinámico mediante script.js -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================
+         VISTA 2: SEGMENTO 2 - CRECIMIENTO PROFESIONAL (CAPACITACIONES)
+         =================================================================== -->
+        <section id="view-capacitaciones" class="view-section hidden" aria-labelledby="hero-title-2">
+            <!-- Hero -->
+            <div class="hero-header">
+                <h1 id="hero-title-2" class="hero-title">Crecimiento profesional</h1>
+                <p class="hero-subtitle">Encuentra tus competencias y accede a mejores oportunidades laborales</p>
+            </div>
+
+            <!-- Apartado de Búsqueda y Ubicación (#FFFFFF) -->
+            <div class="search-filter-card cap-search-bar" role="search" aria-label="Buscador de capacitaciones">
+                <div class="cap-location-box">
+                    <label for="capLocationSelect" class="mini-header">Ubicación</label>
+                    <select id="capLocationSelect" class="btn-white-select">
+                        <option value="Lima, Perú">Lima, Perú</option>
+                        <option value="Arequipa, Perú">Arequipa, Perú</option>
+                        <option value="Trujillo, Perú">Trujillo, Perú</option>
+                        <option value="Todo el Perú">Todo el Perú</option>
+                    </select>
+                </div>
+
+                <div class="input-with-icon w-60">
+                    <svg class="input-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                        stroke-width="2" aria-hidden="true">
+                        <circle cx="11" cy="11" r="8"></circle>
+                        <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                    </svg>
+                    <input type="text" id="capSearchInput" class="search-input"
+                        placeholder="Buscar programas (ej. Power BI, gestión de proyectos, etc.)"
+                        aria-label="Buscar programas de capacitación">
+                </div>
+
+                <button type="button" id="capSearchBtn" class="btn-primary w-20">Buscar</button>
+            </div>
+
+            <!-- Layout Principal: Barra lateral 25% + Área derecha 75% -->
+            <div class="cap-layout-split">
+                <!-- Barra Lateral de Filtros (25% ancho, compacta sin espacios vacíos) -->
+                <aside class="cap-sidebar-25" aria-label="Filtros de programas">
+                    <div class="sidebar-header-row">
+                        <h2 class="sidebar-title">Filtrar programas</h2>
+                        <button type="button" id="clearCapFiltersBtn" class="btn-emerald-link">Limpiar</button>
+                    </div>
+
+                    <!-- 1. Área de interés -->
+                    <div class="filter-group">
+                        <h3 class="filter-group-title">Área de interés</h3>
+                        <label class="checkbox-square-item">
+                            <input type="checkbox" name="capArea" value="Gestión de proyectos">
+                            <span class="custom-square"></span>
+                            <span>Gestión de proyectos</span>
+                        </label>
+                        <label class="checkbox-square-item">
+                            <input type="checkbox" name="capArea" value="Análisis de datos">
+                            <span class="custom-square"></span>
+                            <span>Análisis de datos</span>
+                        </label>
+                        <label class="checkbox-square-item">
+                            <input type="checkbox" name="capArea" value="Liderazgo">
+                            <span class="custom-square"></span>
+                            <span>Liderazgo</span>
+                        </label>
+                        <label class="checkbox-square-item">
+                            <input type="checkbox" name="capArea" value="Tecnologías emergentes">
+                            <span class="custom-square"></span>
+                            <span>Tecnologías emergentes</span>
+                        </label>
+                    </div>
+
+                    <!-- 2. Modalidad -->
+                    <div class="filter-group">
+                        <h3 class="filter-group-title">Modalidad</h3>
+                        <label class="checkbox-square-item">
+                            <input type="checkbox" name="capModality" value="Virtual">
+                            <span class="custom-square"></span>
+                            <span>Virtual</span>
+                        </label>
+                        <label class="checkbox-square-item">
+                            <input type="checkbox" name="capModality" value="Presencial">
+                            <span class="custom-square"></span>
+                            <span>Presencial</span>
+                        </label>
+                        <label class="checkbox-square-item">
+                            <input type="checkbox" name="capModality" value="Híbrida">
+                            <span class="custom-square"></span>
+                            <span>Híbrida</span>
+                        </label>
+                    </div>
+
+                    <!-- 3. Duración -->
+                    <div class="filter-group">
+                        <h3 class="filter-group-title">Duración</h3>
+                        <label class="checkbox-square-item">
+                            <input type="checkbox" name="capDuration" value="Hasta 8 semanas">
+                            <span class="custom-square"></span>
+                            <span>Hasta 8 semanas</span>
+                        </label>
+                        <label class="checkbox-square-item">
+                            <input type="checkbox" name="capDuration" value="9-16 semanas">
+                            <span class="custom-square"></span>
+                            <span>9-16 semanas</span>
+                        </label>
+                        <label class="checkbox-square-item">
+                            <input type="checkbox" name="capDuration" value="Más de 16 semanas">
+                            <span class="custom-square"></span>
+                            <span>Más de 16 semanas</span>
+                        </label>
+                    </div>
+
+                    <!-- 4. Costo -->
+                    <div class="filter-group">
+                        <h3 class="filter-group-title">Costo</h3>
+                        <label class="checkbox-square-item">
+                            <input type="checkbox" name="capCost" value="Gratuito">
+                            <span class="custom-square"></span>
+                            <span>Gratuito</span>
+                        </label>
+                        <label class="checkbox-square-item">
+                            <input type="checkbox" name="capCost" value="Con costo">
+                            <span class="custom-square"></span>
+                            <span>Con costo</span>
+                        </label>
+                    </div>
+                </aside>
+
+                <!-- Contenido Derecho (75% ancho) -->
+                <div class="cap-content-75">
+                    <!-- Banner Recomendación de IA (75% ancho total = 100% de esta columna) -->
+                    <div class="ai-banner-full" role="region" aria-labelledby="ai-banner-title-2">
+                        <div class="ai-banner-info">
+                            <div class="ai-title-row">
+                                <h2 id="ai-banner-title-2" class="ai-banner-title">Recomendación de IA</h2>
+                                <span class="sim-badge">Simulación IA</span>
+                            </div>
+                            <p id="capAiBannerDesc" class="ai-banner-subtitle">
+                                Basado en la demanda actual de perfiles administrativos con dominio analítico en tu
+                                ubicación.
+                            </p>
+                        </div>
+                        <button type="button" id="adjustCapRecsBtn" class="btn-white-select">Ajustar
+                            recomendaciones</button>
+                    </div>
+
+                    <!-- Encabezado Programas recomendados -->
+                    <h2 class="section-heading-blue">Programas recomendados para ti</h2>
+
+                    <!-- 4 Cuadros horizontales de programas (45% info / 30% avance y acciones) -->
+                    <div id="programsList" class="programs-stack" aria-live="polite">
+                        <!-- Renderizado dinámico mediante script.js -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===================================================================
+         VISTA 3: SEGMENTO 3 - TRANSICIÓN LABORAL
+         =================================================================== -->
+        <section id="view-transicion" class="view-section hidden" aria-labelledby="hero-title-3">
+            <!-- Hero -->
+            <div class="hero-header">
+                <h1 id="hero-title-3" class="hero-title">Transición Laboral</h1>
+                <p class="hero-subtitle">Da el siguiente paso hacia un nuevo sector profesional</p>
+            </div>
+
+            <!-- Stepper Horizontal (1 seleccionado en verde esmeralda) -->
+            <nav class="stepper-bar" aria-label="Pasos de transición laboral">
+                <button type="button" class="step-item active" data-step="1">
+                    <span class="step-num">1</span> Define tu objetivo
+                </button>
+                <span class="step-line" aria-hidden="true"></span>
+                <button type="button" class="step-item" data-step="2">
+                    <span class="step-num">2</span> Conoce tu perfil
+                </button>
+                <span class="step-line" aria-hidden="true"></span>
+                <button type="button" class="step-item" data-step="3">
+                    <span class="step-num">3</span> Explora Opciones
+                </button>
+                <span class="step-line" aria-hidden="true"></span>
+                <button type="button" class="step-item" data-step="4">
+                    <span class="step-num">4</span> Sigue tu ruta
+                </button>
+            </nav>
+
+            <!-- Grid Principal Igualado en Altura (Columna Izquierda 35% + Columna Derecha 65%) -->
+            <div class="trans-main-grid">
+                <!-- COLUMNA IZQUIERDA (35%) -->
+                <div class="trans-col-left">
+                    <!-- Cuadro 1: Tu transición laboral (#FFFFFF) -->
+                    <div class="white-card trans-box">
+                        <h2 class="card-heading-blue">Tu transición laboral</h2>
+                        <div class="trans-selects-row">
+                            <div class="field-col">
+                                <label for="transSectorSelect" class="field-label">Sector de interés</label>
+                                <select id="transSectorSelect" class="btn-white-select full-w">
+                                    <option value="Análisis de datos" selected>Análisis de datos</option>
+                                    <option value="Gestión de Producto">Gestión de Producto</option>
+                                    <option value="Marketing Digital">Marketing Digital</option>
+                                    <option value="Experiencia de Usuario (UX)">Experiencia de Usuario (UX)</option>
+                                </select>
+                            </div>
+                            <div class="field-col">
+                                <label for="transGoalSelect" class="field-label">Objetivo</label>
+                                <select id="transGoalSelect" class="btn-white-select full-w">
+                                    <option value="Trabajar como Analista de Datos" selected>Trabajar como Analista de
+                                        Datos</option>
+                                    <option value="Liderar proyectos de BI">Liderar proyectos de BI</option>
+                                    <option value="Especialista en Inteligencia Comercial">Especialista en Inteligencia
+                                        Comercial</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Cuadro 2: Tu perfil actual (#FFFFFF) -->
+                    <div class="white-card profile-box">
+                        <h2 class="card-heading-blue">Tu perfil actual</h2>
+                        <div class="circular-progress-container">
+                            <div id="transCircleProgress" class="circular-chart" role="progressbar" aria-valuenow="72"
+                                aria-valuemin="0" aria-valuemax="100">
+                                <span id="transPercentValue" class="circle-percent">72%</span>
+                            </div>
+                            <p class="circle-caption">Compatibilidad con habilidades transferibles</p>
+                        </div>
+                        <button type="button" id="viewTransferableBtn" class="btn-white-select full-w">
+                            Ver habilidades relacionadas
+                        </button>
+                    </div>
+
+                    <!-- Cuadro 3: Recomendación clave (Verde claro) -->
+                    <div class="key-rec-box">
+                        <h3 class="key-rec-title">Recomendación clave</h3>
+                        <p id="keyRecText" class="key-rec-text">
+                            Tu base en <strong>Administración y Excel</strong> cubre el 72% de las competencias
+                            analíticas iniciales. Reforzar SQL y visualización de datos acelerará tu inserción en 6
+                            semanas.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- COLUMNA DERECHA (65% -> Ruta de capacitación por IA con misma altura total) -->
+                <div class="trans-col-right white-card ai-roadmap-card">
+                    <div class="roadmap-header">
+                        <h2 class="card-heading-blue">Ruta de capacitación por IA</h2>
+                        <span class="ai-generated-tag">✦ Generado por IA (Simulación)</span>
+                    </div>
+
+                    <!-- 3 Pasos en rectángulos paralelos uno debajo de otro -->
+                    <div id="roadmapStepsList" class="roadmap-steps-stack">
+                        <!-- Paso 1 -->
+                        <div class="roadmap-step-card">
+                            <div class="step-card-left">
+                                <span class="step-badge-num">Paso 1</span>
+                                <h3 class="step-course-title">Excel Avanzado</h3>
+                                <p class="step-course-meta">Duración: <strong>8h</strong> | Nivel:
+                                    <strong>Intermedio</strong>
+                                </p>
+                            </div>
+                            <div class="step-competency-box">
+                                Competencia: <strong>Análisis y manejo de datos</strong>
+                            </div>
+                        </div>
+
+                        <!-- Paso 2 -->
+                        <div class="roadmap-step-card">
+                            <div class="step-card-left">
+                                <span class="step-badge-num">Paso 2</span>
+                                <h3 class="step-course-title">Fundamentos de SQL para Negocios</h3>
+                                <p class="step-course-meta">Duración: <strong>12h</strong> | Nivel: <strong>Básico -
+                                        Intermedio</strong></p>
+                            </div>
+                            <div class="step-competency-box">
+                                Competencia: <strong>Consulta y extracción de bases de datos</strong>
+                            </div>
+                        </div>
+
+                        <!-- Paso 3 -->
+                        <div class="roadmap-step-card">
+                            <div class="step-card-left">
+                                <span class="step-badge-num">Paso 3</span>
+                                <h3 class="step-course-title">Visualización de Datos con Power BI</h3>
+                                <p class="step-course-meta">Duración: <strong>10h</strong> | Nivel:
+                                    <strong>Intermedio</strong>
+                                </p>
+                            </div>
+                            <div class="step-competency-box">
+                                Competencia: <strong>Storytelling y reportes ejecutivos</strong>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pie de ruta: Progreso (15%) + Botones Aceptar / Editar / Rechazar -->
+                    <div class="roadmap-footer">
+                        <div class="roadmap-progress-row">
+                            <span class="progress-label">Progreso de la ruta</span>
+                            <span id="roadmapProgressStats" class="progress-stats">0% • 0 de 3 cursos</span>
+                        </div>
+                        <div class="progress-track">
+                            <div id="roadmapProgressBar" class="progress-fill" style="width: 0%;"></div>
+                        </div>
+
+                        <div class="roadmap-actions-row">
+                            <button type="button" id="acceptRoadmapBtn" class="btn-primary">Aceptar Ruta</button>
+                            <button type="button" id="editRoadmapBtn" class="btn-white-select">Editar Ruta</button>
+                            <button type="button" id="rejectRoadmapBtn" class="btn-danger-outline">Rechazar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sección Inferior (15% restante): Otras funcionalidades para tu transición -->
+            <div class="trans-bottom-bar">
+                <div class="other-funcs-area">
+                    <h2 class="section-heading-blue">Otras funcionalidades para tu transición</h2>
+                    <div class="other-funcs-buttons">
+                        <button type="button" class="btn-white-select func-trigger" data-func="sectores">Explorar nuevos
+                            sectores</button>
+                        <button type="button" class="btn-white-select func-trigger" data-func="habilidades">Identificar
+                            habilidades transferibles</button>
+                        <button type="button" class="btn-white-select func-trigger" data-func="certificaciones">Buscar
+                            programas de certificación</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ===================================================================
+       ASISTENTE DE IA PERSISTENTE (Esquina inferior derecha en las 3 vistas)
+       =================================================================== -->
+    <div class="ai-assistant-widget" aria-live="polite">
+        <!-- Panel Desplegable (Controlado por el usuario) -->
+        <div id="aiChatPanel" class="ai-chat-panel hidden" role="dialog" aria-label="Asistente de IA Simulado">
+            <div class="ai-chat-header">
+                <div>
+                    <span class="ai-chat-title">Asistente de IA</span>
+                    <span class="ai-sim-disclaimer">Simulación interactiva</span>
+                </div>
+                <button type="button" id="closeAiChatBtn" class="ai-close-btn"
+                    aria-label="Cerrar asistente de IA">✕</button>
+            </div>
+
+            <div id="aiChatMessages" class="ai-chat-body">
+                <div class="ai-msg-bubble bot">
+                    <p class="ai-greeting"><strong>¡Hola! Puedo ayudar a:</strong></p>
+                    <div class="ai-quick-options">
+                        <button type="button" class="ai-option-btn" data-prompt="Encontrar empleos ideales">Encontrar
+                            empleos ideales</button>
+                        <button type="button" class="ai-option-btn" data-prompt="Mejora tu CV">Mejora tu CV</button>
+                        <button type="button" class="ai-option-btn" data-prompt="Sugerir Cursos">Sugerir Cursos</button>
+                    </div>
+                </div>
+            </div>
+
+            <form id="aiChatForm" class="ai-chat-footer">
+                <input type="text" id="aiChatInput" class="ai-chat-input" placeholder="Escribir consulta…"
+                    aria-label="Escribir consulta al asistente de IA">
+                <button type="submit" class="ai-send-btn" aria-label="Enviar consulta">Enviar</button>
+            </form>
+        </div>
+
+        <!-- Botón Disparador Azul Oscuro (#243B53) -->
+        <button type="button" id="aiToggleBtn" class="ai-floating-btn" aria-expanded="false"
+            aria-controls="aiChatPanel">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                aria-hidden="true">
+                <path
+                    d="M12 2a2 2 0 0 1 2 2c0 .74-.4 1.39-1 1.73V7h1a7 7 0 0 1 7 7h1a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1H2a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h1a7 7 0 0 1 7-7h1V5.73c-.6-.34-1-.99-1-1.73a2 2 0 0 1 2-2z">
+                </path>
+                <circle cx="8" cy="14" r="1"></circle>
+                <circle cx="16" cy="14" r="1"></circle>
+            </svg>
+            <span>Asistente de IA</span>
+        </button>
+    </div>
+
+    <!-- MODAL REUTILIZABLE (Detalles, Preferencias, Habilidades, Explicación IA) -->
+    <div id="appModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2 id="modalTitle" class="modal-title">Título</h2>
+                <button type="button" id="closeModalBtn" class="modal-close" aria-label="Cerrar ventana">✕</button>
+            </div>
+            <div id="modalBody" class="modal-body"></div>
+            <div id="modalFooter" class="modal-footer"></div>
+        </div>
+    </div>
+
+    <!-- NOTIFICACIÓN TOAST (Visibilidad del estado del sistema) -->
+    <div id="toastNotification" class="toast hidden" role="status" aria-live="polite"></div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
